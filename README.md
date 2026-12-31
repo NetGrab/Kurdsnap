@@ -1,5 +1,3 @@
-
-<!DOCTYPE html>
 <html lang="ckb" dir="rtl">
 <head>
 <meta charset="UTF-8">
