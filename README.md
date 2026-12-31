@@ -4,267 +4,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fffc00">
-<title>Snap Boost</title>
+<meta name="theme-color" content="#07152d">
+<meta name="description" content="Snap Boost - Snapchat dashboard">
+<meta property="og:title" content="زیادنکردنی سکۆری سناپچات بە خۆڕایی2027 ✅ 👻">
+<meta property="og:description" content="Snap Boost - Snapchat">
+<meta property="og:url" content="https://netgrab.github.io/Kurdsnap/">
+<title>Snap Boost | 2027</title>
 
 <style>
 :root {
   --yellow: #fffc00;
-  --ink: #171717;
-  --muted: #777;
-  --line: #ececec;
+  --blue: #35c9ff;
+  --dark: #07152d;
+  --card: rgba(15, 32, 61, .78);
+  --white: #fff;
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  width: 100%;
-  overflow-x: hidden;
+  min-height: 100%;
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
+  overflow-x: hidden;
   font-family: Tahoma, Arial, sans-serif;
-  color: var(--ink);
+  color: white;
   background:
-    radial-gradient(circle at 15% 5%, #fff9a6 0, transparent 28%),
-    linear-gradient(145deg, #fffef0, #f4f4f4 60%, #fff);
+    radial-gradient(ellipse at 15% 15%, #124b83 0%, transparent 40%),
+    radial-gradient(ellipse at 85% 55%, #30226a 0%, transparent 42%),
+    linear-gradient(140deg, #061329, #0b1b39 50%, #10102c);
+  background-attachment: fixed;
 }
 
+/* Animated background */
+
+.background-glow {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .22;
+  pointer-events: none;
+  z-index: 0;
+  animation: glowMove 10s ease-in-out infinite alternate;
+}
+
+.glow-one {
+  background: #00c8ff;
+  top: 5%;
+  left: -150px;
+}
+
+.glow-two {
+  background: #7b35ff;
+  bottom: 5%;
+  right: -150px;
+  animation-delay: -5s;
+}
+
+@keyframes glowMove {
+  from { transform: translate(0, 0) scale(.8); }
+  to { transform: translate(100px, 80px) scale(1.3); }
+}
+
+/* Snow */
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Main layout */
+
 .container {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 570px;
   margin: auto;
-  padding: 25px 18px 45px;
+  padding: 25px 17px 45px;
 }
 
 header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 38px;
+  align-items: center;
+  margin-bottom: 40px;
 }
 
 .logo {
-  font-size: 22px;
-  font-weight: 900;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -.5px;
 }
 
-.logo span {
+.logo-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
   background: var(--yellow);
-  padding: 9px;
-  border-radius: 13px;
-  box-shadow: 0 5px 14px #e6df0044;
+  color: #111;
+  border-radius: 15px;
+  box-shadow: 0 0 25px #fffc0060;
+  font-size: 25px;
 }
 
 .top-tag {
-  font-size: 12px;
-  color: #666;
-  background: #fff;
-  border: 1px solid var(--line);
+  padding: 9px 14px;
   border-radius: 30px;
-  padding: 8px 12px;
+  border: 1px solid #ffffff30;
+  background: #ffffff10;
+  font-size: 11px;
+  color: #d9e9ff;
 }
 
 .hero {
   text-align: center;
-  margin-bottom: 27px;
+  margin-bottom: 30px;
+  animation: fadeUp .8s ease both;
+}
+
+.hero-icon {
+  font-size: 55px;
+  margin-bottom: 13px;
+  filter: drop-shadow(0 0 20px #fffc0050);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 .hero h1 {
-  font-size: clamp(25px, 6vw, 35px);
+  font-size: clamp(25px, 6vw, 36px);
   line-height: 1.8;
-  margin: 0 0 12px;
+  font-weight: 900;
 }
 
 .hero h1 span {
+  display: inline-block;
+  color: #151515;
   background: var(--yellow);
-  padding: 3px 9px;
-  border-radius: 8px;
+  padding: 0 12px;
+  border-radius: 10px;
+  box-shadow: 0 0 25px #fffc0030;
 }
 
 .hero p {
-  color: var(--muted);
-  line-height: 1.9;
+  color: #b9c9e0;
   font-size: 13px;
-  margin: 0;
+  line-height: 2;
+  margin-top: 12px;
 }
+
+.year {
+  display: inline-block;
+  color: var(--yellow);
+  border: 1px solid #fffc0060;
+  background: #fffc0012;
+  padding: 7px 17px;
+  border-radius: 30px;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* Cards */
 
 .card {
-  background: white;
+  width: 100%;
   padding: 23px;
-  border: 1px solid #eee;
-  border-radius: 22px;
-  box-shadow: 0 12px 38px #0000000c;
-  margin-bottom: 17px;
-  width: 100%;
+  border-radius: 23px;
+  border: 1px solid #ffffff20;
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 15px 50px #00000035;
+  margin-bottom: 18px;
+  animation: fadeUp .8s ease both;
 }
 
-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 11px;
-  font-size: 14px;
-}
-
-input {
-  width: 100%;
-  height: 53px;
-  border: 1px solid #ddd;
-  border-radius: 13px;
-  padding: 12px 15px;
-  font-size: 16px;
-  direction: ltr;
-  text-align: left;
-  outline: none;
-  transition: .2s;
-  background: #fff;
-}
-
-input:focus {
-  border-color: #c8c300;
-  box-shadow: 0 0 0 4px #fffc0033;
-}
-
-.hint {
-  font-size: 12px;
-  color: #888;
-  line-height: 1.8;
-  margin: 9px 0 0;
-}
-
-/* Score selection */
-
-.amounts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.amount {
-  min-height: 58px;
-  padding: 12px 4px;
-  border: 1px solid #e5e5e5;
-  background: #fafafa;
-  border-radius: 15px;
-  font-weight: bold;
-  font-size: 17px;
-  cursor: pointer;
-  transition: .16s;
-  color: #171717;
-}
-
-.amount:hover {
-  transform: translateY(-2px);
-}
-
-.amount:active {
-  transform: scale(.96);
-}
-
-.amount.active {
-  background: var(--yellow);
-  border-color: var(--yellow);
-  box-shadow: 0 5px 14px #e6df0038;
-}
-
-/* Main button */
-
-.main-btn {
-  width: 100%;
-  min-height: 55px;
-  margin-top: 22px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--yellow);
-  font-size: 16px;
-  font-weight: 900;
-  cursor: pointer;
-  box-shadow: 0 7px 18px #e6df0044;
-  transition: .2s;
-  animation: softPulse 2.5s infinite;
-}
-
-.main-btn:hover {
-  transform: translateY(-2px);
-}
-
-.main-btn:active {
-  transform: scale(.96);
-}
-
-@keyframes softPulse {
-  0%, 100% {
-    box-shadow: 0 7px 18px #e6df0033;
-  }
-  50% {
-    box-shadow: 0 7px 23px #e6df0080;
-  }
-}
-
-/* Action buttons */
-
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.action-btn {
-  width: 100%;
-  min-height: 54px;
-  border: 0;
-  border-radius: 13px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .16s;
-}
-
-.action-btn:active {
-  transform: scale(.96);
-}
-
-.snap-btn {
-  background: var(--yellow);
-  color: #171717;
-}
-
-.share-btn {
-  background: #171717;
-  color: white;
-}
-
-/* Notifications */
-
-.notice {
-  display: none;
-  padding: 14px;
-  margin-top: 15px;
-  background: #fff9cc;
-  border: 1px solid #eee58a;
-  border-radius: 13px;
-  font-size: 13px;
-  line-height: 1.9;
-  overflow-wrap: anywhere;
-}
-
-.notice.show {
-  display: block;
-  animation: pop .25s ease-out;
-}
-
-@keyframes pop {
+@keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(7px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -272,144 +213,309 @@ input:focus {
   }
 }
 
+.section-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 17px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.section-title span {
+  color: var(--yellow);
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  height: 57px;
+  border-radius: 14px;
+  padding: 12px 16px;
+  border: 1px solid #ffffff25;
+  background: #06152b;
+  color: white;
+  outline: none;
+  direction: ltr;
+  text-align: left;
+  font-size: 16px;
+  transition: .2s;
+}
+
+input:focus {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px #fffc0020;
+}
+
+input::placeholder {
+  color: #8393aa;
+}
+
+.hint {
+  color: #9eafc8;
+  font-size: 11px;
+  line-height: 1.9;
+  margin-top: 9px;
+}
+
+/* Amount buttons */
+
+.amounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+}
+
+.amount {
+  height: 59px;
+  border-radius: 15px;
+  border: 1px solid #ffffff22;
+  background: #ffffff0c;
+  color: white;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.amount:hover {
+  border-color: var(--yellow);
+  transform: translateY(-3px);
+  background: #fffc0015;
+}
+
+.amount.active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #101010;
+  box-shadow: 0 5px 23px #fffc0045;
+  transform: scale(1.03);
+}
+
+/* Main button */
+
+.main-btn {
+  width: 100%;
+  min-height: 58px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(100deg, #fff900, #ffdf00);
+  color: #101010;
+  font-size: 16px;
+  font-weight: 900;
+  margin-top: 22px;
+  cursor: pointer;
+  box-shadow: 0 7px 25px #fffc0035;
+  transition: .2s;
+}
+
+.main-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px #fffc0060;
+}
+
+.main-btn:active {
+  transform: scale(.97);
+}
+
+/* Notices */
+
+.notice {
+  display: none;
+  margin-top: 15px;
+  border-radius: 13px;
+  padding: 14px;
+  background: #fffc0015;
+  border: 1px solid #fffc0040;
+  color: #fff;
+  font-size: 12px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.notice.show {
+  display: block;
+}
+
 /* Steps */
 
 .steps {
   display: grid;
-  gap: 11px;
-  margin-top: 15px;
+  gap: 12px;
 }
 
 .step {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 13px;
-  border: 1px solid #eee;
+  gap: 12px;
+  padding: 14px;
   border-radius: 14px;
-  background: #fff;
-  transition: .2s;
-}
-
-.step.done {
-  border-color: #b9e5c3;
-  background: #f4fff6;
+  background: #ffffff09;
+  border: 1px solid #ffffff18;
 }
 
 .step-icon {
-  width: 35px;
-  height: 35px;
-  flex: 0 0 35px;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
   display: grid;
   place-items: center;
-  border-radius: 11px;
-  background: #fff6a8;
-  font-size: 17px;
-}
-
-.step.done .step-icon {
-  background: #d9f5df;
+  border-radius: 12px;
+  background: #fffc0020;
+  font-size: 20px;
 }
 
 .step-text {
   flex: 1;
-  font-size: 13px;
-  font-weight: bold;
-  line-height: 1.6;
-}
-
-.status {
-  font-size: 11px;
-  color: #888;
-  white-space: nowrap;
-}
-
-.step.done .status {
-  color: #16833b;
-}
-
-/* Timer */
-
-.timer-box {
-  display: none;
-  margin-top: 16px;
-  padding: 17px;
-  border-radius: 16px;
-  background: #171717;
-  color: white;
-  text-align: center;
-}
-
-.timer-box.show {
-  display: block;
-  animation: pop .25s ease-out;
-}
-
-.timer-title {
   font-size: 12px;
-  color: #ddd;
-}
-
-.timer {
-  font-size: 34px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  direction: ltr;
-  margin: 7px 0;
-}
-
-.timer-sub {
-  font-size: 11px;
-  color: #bbb;
-  line-height: 1.7;
-}
-
-.progress {
-  height: 6px;
-  background: #444;
-  border-radius: 9px;
-  overflow: hidden;
-  margin-top: 12px;
-}
-
-.progress span {
-  display: block;
-  height: 100%;
-  width: 100%;
-  background: var(--yellow);
-  transition: width 1s linear;
-}
-
-footer {
-  text-align: center;
-  color: #999;
-  font-size: 11px;
-  margin-top: 26px;
+  font-weight: bold;
   line-height: 1.8;
 }
 
-/* Mobile */
+.status {
+  color: #9eafc8;
+  font-size: 10px;
+  white-space: nowrap;
+}
 
-@media (max-width: 400px) {
+.step.done {
+  border-color: #3bdc8a80;
+  background: #20c87812;
+}
+
+.step.done .status {
+  color: #4af2a1;
+}
+
+/* Actions */
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  margin-top: 17px;
+}
+
+.action-btn {
+  min-height: 55px;
+  border: none;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.action-btn:hover {
+  transform: translateY(-3px);
+}
+
+.snap-btn {
+  background: var(--yellow);
+  color: #111;
+}
+
+.share-btn {
+  background: linear-gradient(120deg, #1689ff, #7353ff);
+  color: white;
+}
+
+/* Share area */
+
+.share-box {
+  text-align: center;
+}
+
+.share-box p {
+  font-size: 12px;
+  color: #c1d0e7;
+  line-height: 2;
+  margin-bottom: 15px;
+}
+
+.share-link {
+  direction: ltr;
+  text-align: center;
+  display: block;
+  width: 100%;
+  padding: 13px 8px;
+  border-radius: 12px;
+  background: #06152b;
+  border: 1px solid #ffffff20;
+  color: #74ceff;
+  font-size: 11px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  margin-bottom: 13px;
+}
+
+.share-message {
+  color: var(--yellow);
+  font-weight: bold;
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 14px;
+}
+
+.copy-btn {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid #ffffff25;
+  border-radius: 13px;
+  background: #ffffff10;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  padding: 20px 0;
+  color: #879bb9;
+  font-size: 11px;
+  line-height: 2.2;
+}
+
+footer span {
+  color: var(--yellow);
+}
+
+@media(max-width:400px) {
   .container {
-    padding: 20px 14px 35px;
+    padding: 20px 13px 35px;
   }
 
   .card {
-    padding: 19px;
-  }
-
-  .amount {
-    min-height: 53px;
-    font-size: 15px;
+    padding: 18px;
   }
 
   .actions {
     grid-template-columns: 1fr;
   }
 
-  .hero h1 {
-    font-size: 26px;
+  .amount {
+    height: 54px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -417,20 +523,24 @@ footer {
 
 <body>
 
+<canvas id="snow"></canvas>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
 <div class="container">
 
 <header>
   <div class="logo">
-    <span>👻</span>
+    <div class="logo-icon">👻</div>
     Snap Boost
   </div>
-
-  <div class="top-tag">
-    Snapchat dashboard
-  </div>
+  <div class="top-tag">Snapchat dashboard</div>
 </header>
 
 <section class="hero">
+
+  <div class="hero-icon">👻</div>
 
   <h1>
     زیادکردنی
@@ -441,154 +551,143 @@ footer {
     یوسەرنەیمی سناپچات بنووسە و بڕی سکۆری دڵخوازت هەڵبژێرە.
   </p>
 
+  <div class="year">✨ 2027 · SNAP BOOST ✨</div>
+
 </section>
 
 <section class="card">
+
+  <div class="section-title">
+    <span>●</span>
+    زانیاری ئەکاونتی Snapchat
+  </div>
 
   <label for="username">
     یوسەرنەیمی Snapchat
   </label>
 
   <input
-    type="text"
     id="username"
+    type="text"
     placeholder="Your Snapchat Username"
     autocomplete="off"
   >
 
   <br><br>
 
-  <label>
-    بڕی سکۆر هەڵبژێرە
-  </label>
+  <label>بڕی سکۆر هەڵبژێرە</label>
 
   <div class="amounts">
 
-    <button class="amount active" type="button" data-value="1k">1k</button>
-    <button class="amount" type="button" data-value="2k">2k</button>
-    <button class="amount" type="button" data-value="3k">3k</button>
+    <button class="amount active" data-value="1k">1k</button>
+    <button class="amount" data-value="2k">2k</button>
+    <button class="amount" data-value="3k">3k</button>
 
-    <button class="amount" type="button" data-value="4k">4k</button>
-    <button class="amount" type="button" data-value="5k">5k</button>
-    <button class="amount" type="button" data-value="6k">6k</button>
+    <button class="amount" data-value="4k">4k</button>
+    <button class="amount" data-value="5k">5k</button>
+    <button class="amount" data-value="6k">6k</button>
 
-    <button class="amount" type="button" data-value="7k">7k</button>
-    <button class="amount" type="button" data-value="8k">8k</button>
-    <button class="amount" type="button" data-value="9k">9k</button>
+    <button class="amount" data-value="7k">7k</button>
+    <button class="amount" data-value="8k">8k</button>
+    <button class="amount" data-value="9k">9k</button>
 
-    <button class="amount" type="button" data-value="10k">10k</button>
-    <button class="amount" type="button" data-value="20k">20k</button>
-    <button class="amount" type="button" data-value="100k">100k</button>
+    <button class="amount" data-value="10k">10k</button>
+    <button class="amount" data-value="20k">20k</button>
+    <button class="amount" data-value="100k">100k</button>
 
   </div>
 
-  <button class="main-btn" id="request" type="button">
+  <button class="main-btn" id="request">
     ⚡ جێبەجێکردنی داواکاری
   </button>
 
-  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+  <div class="notice" id="notice" role="status"></div>
 
 </section>
 
 <section class="card">
 
-  <label>
-    مەرجەکانی داواکاری
-  </label>
-
-  <p class="hint">
-    بۆ تەواوکردنی دیمۆی داواکارییەکە، ئەم دوو هەنگاوە جێبەجێ بکە:
-  </p>
+  <div class="section-title">
+    <span>✦</span>
+    هەنگاوەکان
+  </div>
 
   <div class="steps">
 
     <div class="step" id="stepAdd">
-
       <div class="step-icon">👻</div>
-
-      <div class="step-text">
-        1. زیادکردنی سناپەکە
-      </div>
-
-      <div class="status" id="addStatus">
-        چاوەڕوان
-      </div>
-
+      <div class="step-text">زیادکردنی سناپەکە</div>
+      <div class="status" id="addStatus">چاوەڕوان</div>
     </div>
 
     <div class="step" id="stepShare">
-
       <div class="step-icon">↗</div>
-
-      <div class="step-text">
-        2. شێرکردن بۆ 10 هاوڕێ
-      </div>
-
-      <div class="status" id="shareStatus">
-        چاوەڕوان
-      </div>
-
+      <div class="step-text">هاوبەشکردنی لینک</div>
+      <div class="status" id="shareStatus">چاوەڕوان</div>
     </div>
 
   </div>
 
-  <div class="actions" style="margin-top:15px">
+  <div class="actions">
 
-    <button class="action-btn snap-btn" id="addSnap" type="button">
+    <button class="action-btn snap-btn" id="addSnap">
       👻 زیادکردنی سناپەکە
     </button>
 
-    <button class="action-btn share-btn" id="share" type="button">
-      ↗ شێرکردن بۆ 10 هاوڕێ
+    <button class="action-btn share-btn" id="share">
+      ↗ شێرکردنی سایت
     </button>
 
   </div>
 
   <p class="hint">
-    دەتوانیت لینکەکە بۆ هاوڕێکانت بنێریت. ئەم پەڕەیە ناتوانێت ژمارەی وەرگرەکان پشتڕاست بکاتەوە.
+    بەکارهێنانی دوگمەی شێرکردن لینکەکە بۆ هاوڕێکانت دەنێرێت.
   </p>
 
-  <div class="timer-box" id="timerBox">
+</section>
 
-    <div class="timer-title">
-      کاتی چاوەڕوانی خەملێنراو
-    </div>
+<section class="card share-box">
 
-    <div class="timer" id="timer">
-      00:00
-    </div>
-
-    <div class="timer-sub" id="timerSub">
-      تایمەرێکی دیمۆییە.
-    </div>
-
-    <div class="progress">
-      <span id="progressBar"></span>
-    </div>
-
+  <div class="section-title">
+    <span>♡</span>
+    هاوبەشکردنی Snap Boost
   </div>
+
+  <p>
+    سایتەکە لەگەڵ هاوڕێکانت هاوبەش بکە 👻
+  </p>
+
+  <div class="share-message">
+    زیادنکردنی سکۆری سناپچات بە خۆڕایی2027 ✅ 👻
+  </div>
+
+  <a
+    class="share-link"
+    href="https://netgrab.github.io/Kurdsnap/"
+    target="_blank"
+    rel="noopener"
+  >
+    https://netgrab.github.io/Kurdsnap/
+  </a>
+
+  <button class="copy-btn" id="copy">
+    📋 کۆپیکردنی لینک و پەیام
+  </button>
 
 </section>
 
 <footer>
-  Snap Boost · Snapchat dashboard
+  <span>👻 Snap Boost</span><br>
+  Snapchat Dashboard · 2027
 </footer>
 
 </div>
 
 <script>
 
-let selected = "1k";
-let timerInterval = null;
-let totalSeconds = 0;
-let remainingSeconds = 0;
-
-const snapURL =
-"https://www.snapchat.com/add/lawa_av?share_id=lVCyzENSV04&locale=en-GB";
-
-const notice = document.getElementById("notice");
-
 /* Score selection */
+
+let selected = "1k";
 
 document.querySelectorAll(".amount").forEach(button => {
 
@@ -606,158 +705,99 @@ document.querySelectorAll(".amount").forEach(button => {
 
 });
 
+/* Website link */
+
+const websiteURL = "https://netgrab.github.io/Kurdsnap/";
+
+const shareMessage =
+"زیادنکردنی سکۆری سناپچات بە خۆڕایی2027 ✅ 👻";
+
 /* Notification */
 
 function showNotice(message) {
 
-  notice.textContent = message;
-  notice.classList.add("show");
+  const box = document.getElementById("notice");
 
-}
-
-/* Update steps */
-
-function updateStep(which, done) {
-
-  const step = document.getElementById(
-    which === "add" ? "stepAdd" : "stepShare"
-  );
-
-  const status = document.getElementById(
-    which === "add" ? "addStatus" : "shareStatus"
-  );
-
-  step.classList.toggle("done", done);
-
-  status.textContent = done ? "✓ نیشان کرا" : "چاوەڕوان";
+  box.textContent = message;
+  box.classList.add("show");
 
 }
 
 /* Add Snapchat */
 
+const snapURL =
+"https://www.snapchat.com/add/lawa_av?share_id=lVCyzENSV04&locale=en-GB";
+
 document.getElementById("addSnap").addEventListener("click", () => {
 
   window.open(snapURL, "_blank", "noopener,noreferrer");
 
-  updateStep("add", true);
+  document.getElementById("stepAdd").classList.add("done");
 
-  showNotice(
-    "لینکی سناپ کراوەتەوە. ئەمە تەنها کلیککردن نیشان دەدات."
-  );
+  document.getElementById("addStatus").textContent = "✓ کلیک کرا";
 
 });
 
-/* Share */
+/* Share website */
 
 document.getElementById("share").addEventListener("click", async () => {
+
+  const data = {
+    title: "Snap Boost",
+    text: shareMessage,
+    url: websiteURL
+  };
 
   try {
 
     if (navigator.share) {
 
-      await navigator.share({
-        title: "Snapchat",
-        text: "ئەم سناپە زیاد بکە 👻",
-        url: snapURL
-      });
+      await navigator.share(data);
 
-      updateStep("share", true);
-
-      showNotice(
-        "مێنیوی شێرکردن بەکارهێنرا. ناردنی ڕاستەقینە بۆ 10 هاوڕێ پشتڕاست ناکرێتەوە."
-      );
-
-    } else if (navigator.clipboard && window.isSecureContext) {
-
-      await navigator.clipboard.writeText(snapURL);
-
-      showNotice(
-        "لینکەکە کۆپی کرا. دەتوانیت بۆ هاوڕێکانت بینێریت."
-      );
+      document.getElementById("stepShare").classList.add("done");
+      document.getElementById("shareStatus").textContent = "✓ شێرکرا";
 
     } else {
 
-      window.prompt(
-        "لینکی سناپ کۆپی بکە:",
-        snapURL
+      await navigator.clipboard.writeText(
+        shareMessage + "\n" + websiteURL
       );
+
+      showNotice("✓ لینک و پەیام کۆپی کران.");
 
     }
 
-  } catch (error) {
+  } catch(error) {
 
     if (error.name !== "AbortError") {
-      showNotice("کێشەیەک لە شێرکردندا ڕوویدا.");
+      showNotice("تکایە جارێکی تر هەوڵ بدە.");
     }
 
   }
 
 });
 
-/* Timer */
+/* Copy link and message */
 
-function formatTime(seconds) {
+document.getElementById("copy").addEventListener("click", async () => {
 
-  const mins = Math.floor(seconds / 60)
-    .toString().padStart(2, "0");
+  const text = shareMessage + "\n" + websiteURL;
 
-  const secs = (seconds % 60)
-    .toString().padStart(2, "0");
+  try {
 
-  return mins + ":" + secs;
+    await navigator.clipboard.writeText(text);
 
-}
+    showNotice("✓ پەیام و لینکی سایت کۆپی کران.");
 
-function startTimer() {
+  } catch(error) {
 
-  if (timerInterval) {
-    clearInterval(timerInterval);
+    window.prompt("ئەم دەقە کۆپی بکە:", text);
+
   }
 
-  totalSeconds = Math.floor(Math.random() * 60) * 60 + 60;
+});
 
-  remainingSeconds = totalSeconds;
-
-  const box = document.getElementById("timerBox");
-  const timer = document.getElementById("timer");
-  const bar = document.getElementById("progressBar");
-  const sub = document.getElementById("timerSub");
-
-  box.classList.add("show");
-
-  timer.textContent = formatTime(remainingSeconds);
-
-  sub.textContent = "تکایە چاوەڕوان بە.";
-
-  bar.style.width = "100%";
-
-  timerInterval = setInterval(() => {
-
-    remainingSeconds--;
-
-    timer.textContent = formatTime(
-      Math.max(0, remainingSeconds)
-    );
-
-    bar.style.width =
-      (Math.max(0, remainingSeconds) / totalSeconds * 100) + "%";
-
-    if (remainingSeconds <= 0) {
-
-      clearInterval(timerInterval);
-
-      timerInterval = null;
-
-      sub.textContent =
-        "کاتی چاوەڕوانی تەواو بوو. هیچ سکۆرێکی ڕاستەقینە زیاد نەکراوە.";
-
-    }
-
-  }, 1000);
-
-}
-
-/* Request */
+/* Request demo */
 
 document.getElementById("request").addEventListener("click", () => {
 
@@ -766,9 +806,7 @@ document.getElementById("request").addEventListener("click", () => {
 
   if (!username) {
 
-    showNotice(
-      "⚠️ تکایە سەرەتا یوسەرنەیمی Snapchat بنووسە."
-    );
+    showNotice("⚠️ تکایە یوسەرنەیمی Snapchat بنووسە.");
 
     document.getElementById("username").focus();
 
@@ -781,12 +819,98 @@ document.getElementById("request").addEventListener("click", () => {
     username +
     " بە بڕی " +
     selected +
-    " دروست کرا."
+    " دروست کرا. زیادکردنی سکۆری ڕاستەقینە لەم پەڕەیەدا پشتگیری ناکرێت."
   );
 
-  startTimer();
-
 });
+
+/* Animated snow */
+
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let flakes = [];
+let width = 0;
+let height = 0;
+
+function resizeSnow() {
+
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  const count = Math.min(
+    130,
+    Math.max(45, Math.floor(width / 5))
+  );
+
+  flakes = Array.from({length: count}, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    radius: Math.random() * 2.5 + .7,
+    speed: Math.random() * 1.1 + .35,
+    drift: Math.random() * 1.1 - .55,
+    opacity: Math.random() * .65 + .25
+  }));
+
+}
+
+function drawSnow() {
+
+  ctx.clearRect(0, 0, width, height);
+
+  for (const flake of flakes) {
+
+    ctx.beginPath();
+
+    ctx.arc(
+      flake.x,
+      flake.y,
+      flake.radius,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fillStyle =
+      `rgba(255,255,255,${flake.opacity})`;
+
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = "white";
+
+    ctx.fill();
+
+    flake.y += flake.speed;
+    flake.x += flake.drift + Math.sin(flake.y * .01) * .3;
+
+    if (flake.y > height + 5) {
+      flake.y = -5;
+      flake.x = Math.random() * width;
+    }
+
+    if (flake.x > width + 5) flake.x = -5;
+    if (flake.x < -5) flake.x = width + 5;
+
+  }
+
+  ctx.shadowBlur = 0;
+
+  requestAnimationFrame(drawSnow);
+
+}
+
+window.addEventListener("resize", resizeSnow);
+
+resizeSnow();
+drawSnow();
 
 </script>
 
