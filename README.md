@@ -425,53 +425,58 @@ input::placeholder {
   color: white;
 }
 
-/* Share area */
+/* Estimated timer */
 
-.share-box {
-  text-align: center;
-}
-
-.share-box p {
-  font-size: 12px;
-  color: #c1d0e7;
-  line-height: 2;
-  margin-bottom: 15px;
-}
-
-.share-link {
-  direction: ltr;
-  text-align: center;
-  display: block;
-  width: 100%;
-  padding: 13px 8px;
-  border-radius: 12px;
+.timer-box {
+  display: none;
+  margin-top: 20px;
+  padding: 19px;
+  border-radius: 17px;
   background: #06152b;
   border: 1px solid #ffffff20;
-  color: #74ceff;
-  font-size: 11px;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  margin-bottom: 13px;
+  text-align: center;
+  animation: fadeUp .4s ease both;
 }
 
-.share-message {
+.timer-box.show {
+  display: block;
+}
+
+.timer-title {
   color: var(--yellow);
+  font-size: 14px;
   font-weight: bold;
-  font-size: 13px;
-  line-height: 2;
-  margin-bottom: 14px;
 }
 
-.copy-btn {
+.timer {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  direction: ltr;
+  margin: 14px 0;
+  text-shadow: 0 0 20px #fffc0050;
+}
+
+.timer-sub {
+  font-size: 11px;
+  color: #b9c9e0;
+  line-height: 2;
+}
+
+.progress {
+  height: 7px;
+  background: #ffffff20;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.progress span {
+  display: block;
   width: 100%;
-  min-height: 50px;
-  border: 1px solid #ffffff25;
-  border-radius: 13px;
-  background: #ffffff10;
-  color: white;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
+  height: 100%;
+  background: linear-gradient(90deg, #fffc00, #35c9ff);
+  transition: width 1s linear;
 }
 
 /* Footer */
@@ -577,25 +582,25 @@ footer span {
 
   <div class="amounts">
 
-    <button class="amount active" data-value="1k">1k</button>
-    <button class="amount" data-value="2k">2k</button>
-    <button class="amount" data-value="3k">3k</button>
+    <button type="button" class="amount active" data-value="1k">1k</button>
+    <button type="button" class="amount" data-value="2k">2k</button>
+    <button type="button" class="amount" data-value="3k">3k</button>
 
-    <button class="amount" data-value="4k">4k</button>
-    <button class="amount" data-value="5k">5k</button>
-    <button class="amount" data-value="6k">6k</button>
+    <button type="button" class="amount" data-value="4k">4k</button>
+    <button type="button" class="amount" data-value="5k">5k</button>
+    <button type="button" class="amount" data-value="6k">6k</button>
 
-    <button class="amount" data-value="7k">7k</button>
-    <button class="amount" data-value="8k">8k</button>
-    <button class="amount" data-value="9k">9k</button>
+    <button type="button" class="amount" data-value="7k">7k</button>
+    <button type="button" class="amount" data-value="8k">8k</button>
+    <button type="button" class="amount" data-value="9k">9k</button>
 
-    <button class="amount" data-value="10k">10k</button>
-    <button class="amount" data-value="20k">20k</button>
-    <button class="amount" data-value="100k">100k</button>
+    <button type="button" class="amount" data-value="10k">10k</button>
+    <button type="button" class="amount" data-value="20k">20k</button>
+    <button type="button" class="amount" data-value="100k">100k</button>
 
   </div>
 
-  <button class="main-btn" id="request">
+  <button type="button" class="main-btn" id="request">
     ⚡ جێبەجێکردنی داواکاری
   </button>
 
@@ -628,11 +633,11 @@ footer span {
 
   <div class="actions">
 
-    <button class="action-btn snap-btn" id="addSnap">
+    <button type="button" class="action-btn snap-btn" id="addSnap">
       👻 زیادکردنی سناپەکە
     </button>
 
-    <button class="action-btn share-btn" id="share">
+    <button type="button" class="action-btn share-btn" id="share">
       ↗ شێرکردنی سایت
     </button>
 
@@ -642,35 +647,27 @@ footer span {
     بەکارهێنانی دوگمەی شێرکردن لینکەکە بۆ هاوڕێکانت دەنێرێت.
   </p>
 
-</section>
+  <!-- Estimated time -->
 
-<section class="card share-box">
+  <div class="timer-box" id="timerBox">
 
-  <div class="section-title">
-    <span>♡</span>
-    هاوبەشکردنی Snap Boost
+    <div class="timer-title">
+      ⏳ کاتی خەملێنراوی چاوەڕوانی
+    </div>
+
+    <div class="timer" id="timer">
+      00:00
+    </div>
+
+    <div class="timer-sub" id="timerSub">
+      تایمەرەکە دەستی پێ نەکردووە.
+    </div>
+
+    <div class="progress">
+      <span id="progressBar"></span>
+    </div>
+
   </div>
-
-  <p>
-    سایتەکە لەگەڵ هاوڕێکانت هاوبەش بکە 👻
-  </p>
-
-  <div class="share-message">
-    زیادنکردنی سکۆری سناپچات بە خۆڕایی2027 ✅ 👻
-  </div>
-
-  <a
-    class="share-link"
-    href="https://netgrab.github.io/Kurdsnap/"
-    target="_blank"
-    rel="noopener"
-  >
-    https://netgrab.github.io/Kurdsnap/
-  </a>
-
-  <button class="copy-btn" id="copy">
-    📋 کۆپیکردنی لینک و پەیام
-  </button>
 
 </section>
 
@@ -775,27 +772,87 @@ document.getElementById("share").addEventListener("click", async () => {
 
 });
 
-/* Copy link and message */
+/* Estimated timer */
 
-document.getElementById("copy").addEventListener("click", async () => {
+let timerInterval = null;
+let totalSeconds = 0;
+let remainingSeconds = 0;
 
-  const text = shareMessage + "\n" + websiteURL;
+function formatTime(seconds) {
 
-  try {
+  const hours = Math.floor(seconds / 3600)
+    .toString().padStart(2, "0");
 
-    await navigator.clipboard.writeText(text);
+  const minutes = Math.floor((seconds % 3600) / 60)
+    .toString().padStart(2, "0");
 
-    showNotice("✓ پەیام و لینکی سایت کۆپی کران.");
+  const secs = (seconds % 60)
+    .toString().padStart(2, "0");
 
-  } catch(error) {
-
-    window.prompt("ئەم دەقە کۆپی بکە:", text);
-
+  if (hours !== "00") {
+    return hours + ":" + minutes + ":" + secs;
   }
 
-});
+  return minutes + ":" + secs;
 
-/* Request demo */
+}
+
+function startTimer() {
+
+  if (timerInterval) {
+    clearInterval(timerInterval);
+  }
+
+  // Estimated demo duration: 1 to 60 minutes
+
+  totalSeconds = Math.floor(Math.random() * 3600) + 60;
+
+  remainingSeconds = totalSeconds;
+
+  const box = document.getElementById("timerBox");
+  const timer = document.getElementById("timer");
+  const bar = document.getElementById("progressBar");
+  const sub = document.getElementById("timerSub");
+
+  box.classList.add("show");
+
+  timer.textContent = formatTime(remainingSeconds);
+
+  sub.textContent = "کاتی خەملێنراو دیاری کرا. تکایە چاوەڕوان بە.";
+
+  bar.style.width = "100%";
+
+  timerInterval = setInterval(() => {
+
+    remainingSeconds--;
+
+    timer.textContent = formatTime(
+      Math.max(0, remainingSeconds)
+    );
+
+    bar.style.width =
+      (Math.max(0, remainingSeconds) / totalSeconds * 100) + "%";
+
+    if (remainingSeconds <= 0) {
+
+      clearInterval(timerInterval);
+
+      timerInterval = null;
+
+      timer.textContent = "00:00";
+
+      bar.style.width = "0%";
+
+      sub.textContent =
+        "کاتی خەملێنراو تەواو بوو. ئەم تایمەرە دیمۆییە و سکۆری ڕاستەقینە زیاد ناکات.";
+
+    }
+
+  }, 1000);
+
+}
+
+/* Request */
 
 document.getElementById("request").addEventListener("click", () => {
 
@@ -813,12 +870,14 @@ document.getElementById("request").addEventListener("click", () => {
   }
 
   showNotice(
-    "داواکاری دیمۆ بۆ @" +
+    "داواکاری بۆ @" +
     username +
     " بە بڕی " +
     selected +
-    " دروست کرا. زیادکردنی سکۆری ڕاستەقینە لەم پەڕەیەدا پشتگیری ناکرێت."
+    " دروست کرا. کاتی خەملێنراو دەستی پێکرد."
   );
+
+  startTimer();
 
 });
 
